@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  * {
+    @apply border-transparent;
+  }
+  
+  body {
+    @apply bg-slate-950 text-white font-sans antialiased;
+    margin: 0;
+    padding: 0;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display;
+  }
+}
+
+@layer utilities {
+  .text-gradient {
+    @apply bg-gradient-to-r from-primary-300 via-primary-400 to-primary-500 bg-clip-text text-transparent;
+  }
+
+  .glow-effect {
+    text-shadow: 0 0 20px rgba(0, 168, 139, 0.5),
+                 0 0 40px rgba(0, 168, 139, 0.3);
+  }
+
+  .glass-effect {
+    @apply bg-white/5 backdrop-blur-lg border border-white/10;
+  }
+
+  .gradient-border {
+    position: relative;
+    border: 2px solid transparent;
+    background: linear-gradient(#0a0f1e, #0a0f1e) padding-box,
+                linear-gradient(135deg, #00a88b, #1abba0, #4dcab5) border-box;
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-slate-900;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-primary-600 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-primary-500;
+}
+
+/* Smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
